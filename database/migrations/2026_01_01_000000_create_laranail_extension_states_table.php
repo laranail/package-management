@@ -10,18 +10,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::connection($this->connection())->create($this->table(), function (Blueprint $table): void {
-            $table->id();
-            $table->string('name')->unique();
-            $table->boolean('is_active')->default(false);
-            $table->string('version')->nullable();
-            $table->json('settings')->nullable();
-            $table->timestamp('installed_at')->nullable();
-            $table->timestamp('activated_at')->nullable();
-            $table->timestamps();
+        // Created only when absent, so running this twice, or on a database that already has the table, is safe.
+        if (! Schema::connection($this->connection())->hasTable($this->table())) {
+            Schema::connection($this->connection())->create($this->table(), function (Blueprint $table): void {
+                $table->id();
+                $table->string('name')->unique();
+                $table->boolean('is_active')->default(false);
+                $table->string('version')->nullable();
+                $table->json('settings')->nullable();
+                $table->timestamp('installed_at')->nullable();
+                $table->timestamp('activated_at')->nullable();
+                $table->timestamps();
 
-            $table->index('is_active');
-        });
+                $table->index('is_active');
+            });
+        }
     }
 
     public function down(): void
