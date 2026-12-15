@@ -46,6 +46,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `laranail::package-management.<verb>` replacement before anything else. Removal no earlier than
   the next minor after 0.1.
 
+### Fixed
+
+- The README sent vulnerability reports to `opensource@simtabi.com`, the community inbox. It now names
+  `security@simtabi.com`, the dedicated disclosure address.
+
 ## [0.1.0] - 2026-07-11
 
 Initial public release.
